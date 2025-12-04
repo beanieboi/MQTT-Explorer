@@ -9,11 +9,11 @@ import {
 import { default as persistentStorage, StorageIdentifier } from '../utils/PersistentStorage'
 import { Dispatch } from 'redux'
 import { showError } from './Global'
-import * as path from 'path'
 import { ActionTypes, Action } from '../reducers/ConnectionManager'
 import { Subscription } from '../../../backend/src/DataSource/MqttSource'
 import { connectionsMigrator } from './migrations/Connection'
-import { rendererRpc, readFromFile } from '../../../events'
+import { rendererRpc } from '../../../events/EventSystem/RendererEventBus'
+import { readFromFile } from '../../../events'
 import { makeOpenDialogRpc } from '../../../events/OpenDialogRequest'
 
 export interface ConnectionDictionary {
@@ -87,7 +87,7 @@ async function openCertificate(): Promise<CertificateParameters> {
 
   return {
     data: data.toString('base64'),
-    name: path.basename(selectedFile),
+    name: window.electronAPI.pathBasename(selectedFile),
   }
 }
 

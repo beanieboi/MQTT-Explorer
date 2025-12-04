@@ -1,5 +1,4 @@
 import * as q from '../../../backend/src/Model'
-import * as url from 'url'
 import { Action, ActionTypes } from '../reducers/Connection'
 import { ActionTypes as SettingsActionTypes } from '../reducers/Settings'
 import { AppState } from '../reducers'
@@ -9,14 +8,15 @@ import { globalActions } from '.'
 import { resetStore as resetTreeStore, showTree } from './Tree'
 import { showError } from './Global'
 import { TopicViewModel } from '../model/TopicViewModel'
-import { addMqttConnectionEvent, makeConnectionStateEvent, removeConnection, rendererEvents } from '../../../events'
+import { addMqttConnectionEvent, makeConnectionStateEvent, removeConnection } from '../../../events'
+import { rendererEvents } from '../../../events/EventSystem/RendererEventBus'
 
 export const connect =
   (options: MqttOptions, connectionId: string) => (dispatch: Dispatch<any>, getState: () => AppState) => {
     dispatch(connecting(connectionId))
     rendererEvents.emit(addMqttConnectionEvent, { options, id: connectionId })
     const event = makeConnectionStateEvent(connectionId)
-    const host = url.parse(options.url).hostname
+    const host = new URL(options.url).hostname
 
     rendererEvents.subscribe(event, dataSourceState => {
       if (dataSourceState.connected) {

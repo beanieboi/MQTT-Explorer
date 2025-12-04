@@ -1,6 +1,4 @@
 import compareVersions from 'compare-versions'
-import electron from 'electron'
-import os from 'os'
 import React from 'react'
 import axios from 'axios'
 import Close from '@material-ui/icons/Close'
@@ -13,7 +11,8 @@ import { Theme, withStyles } from '@material-ui/core/styles'
 import { updateNotifierActions } from '../actions'
 
 import { Button, IconButton, Modal, Paper, Snackbar, SnackbarContent, Typography } from '@material-ui/core'
-import { rendererRpc, getAppVersion } from '../../../events'
+import { getAppVersion } from '../../../events'
+import { rendererRpc } from '../../../events/EventSystem/RendererEventBus'
 
 interface Props {
   showUpdateNotification: boolean
@@ -177,14 +176,15 @@ class UpdateNotifier extends React.PureComponent<Props, State> {
   }
 
   private openUrl = (url: string) => {
-    electron.shell.openExternal(url)
+    window.electronAPI.openExternal(url)
   }
 
   private assetForCurrentPlatform(asset: GithubAsset) {
     let regex: RegExp
-    if (os.platform() === 'darwin') {
+    const platform = window.electronAPI.platform
+    if (platform === 'darwin') {
       regex = /\.dmg$/
-    } else if (os.platform() === 'win32') {
+    } else if (platform === 'win32') {
       regex = /\.exe$/
     } else {
       regex = /\.AppImage$/

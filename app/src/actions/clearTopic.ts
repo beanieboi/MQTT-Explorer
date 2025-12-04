@@ -1,7 +1,8 @@
 import * as q from '../../../backend/src/Model'
 import { AppState } from '../reducers'
 import { Dispatch } from 'redux'
-import { makePublishEvent, rendererEvents } from '../../../events'
+import { makePublishEvent } from '../../../events'
+import { rendererEvents } from '../../../events/EventSystem/RendererEventBus'
 import { moveSelectionUpOrDownwards } from './visibleTreeTraversal'
 import { globalActions } from '.'
 

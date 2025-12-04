@@ -1,7 +1,7 @@
 import * as log from 'electron-log'
 import * as path from 'path'
 import ConfigStorage from '../backend/src/ConfigStorage'
-import { app, BrowserWindow, Menu, dialog } from 'electron'
+import { app, BrowserWindow, Menu, dialog, shell, ipcMain } from 'electron'
 import { autoUpdater } from 'electron-updater'
 import { ConnectionManager } from '../backend/src/index'
 import { promises as fsPromise } from 'fs'
@@ -12,7 +12,8 @@ import { waitForDevServer, isDev, runningUiTestOnCi, loadDevTools } from './deve
 import { shouldAutoUpdate, handleAutoUpdate } from './autoUpdater'
 import { registerCrashReporter } from './registerCrashReporter'
 import { makeOpenDialogRpc, makeSaveDialogRpc } from '../events/OpenDialogRequest'
-import { backendRpc, getAppVersion, writeToFile, readFromFile } from '../events'
+import { backendRpc } from '../events/EventSystem/MainEventBus'
+import { getAppVersion, writeToFile, readFromFile } from '../events'
 
 registerCrashReporter()
 
@@ -39,6 +40,13 @@ app.whenReady().then(() => {
 
   backendRpc.on(readFromFile, async ({ filePath, encoding }) => {
     return fsPromise.readFile(filePath, { encoding })
+  })
+
+  // IPC handler for opening external URLs
+  ipcMain.handle('shell:openExternal', async (_event, url: string) => {
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      await shell.openExternal(url)
+    }
   })
 })
 
@@ -68,11 +76,11 @@ async function createWindow() {
     height: 720,
     show: false,
     webPreferences: {
-      ...({ enableRemoteModule: true } as any),
-      contextIsolation: false,
-      nodeIntegration: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      preload: path.join(__dirname, 'preload.js'),
       devTools: true,
-      sandbox: false,
     },
     icon: iconPath,
   })

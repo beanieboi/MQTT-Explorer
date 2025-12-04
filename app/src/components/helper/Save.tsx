@@ -5,7 +5,8 @@ import CustomIconButton from './CustomIconButton'
 
 import { SaveAlt } from '@material-ui/icons'
 import { bindActionCreators } from 'redux'
-import { rendererRpc, writeToFile } from '../../../../events'
+import { writeToFile } from '../../../../events'
+import { rendererRpc } from '../../../../events/EventSystem/RendererEventBus'
 import { makeSaveDialogRpc } from '../../../../events/OpenDialogRequest'
 
 import { globalActions } from '../../actions'

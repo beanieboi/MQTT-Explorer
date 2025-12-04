@@ -2,7 +2,7 @@ import FileAsync from 'lowdb/adapters/FileAsync'
 import fs from 'fs-extra'
 import lowdb from 'lowdb'
 import path from 'path'
-import { backendRpc } from '../../events'
+import { backendRpc } from '../../events/EventSystem/MainEventBus'
 import { storageClearEvent, storageLoadEvent, storageStoreEvent } from '../../events/StorageEvents'
 
 export default class ConfigStorage {

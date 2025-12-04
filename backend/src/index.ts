@@ -4,12 +4,12 @@ import {
   AddMqttConnection,
   MqttMessage,
   addMqttConnectionEvent,
-  backendEvents,
   makeConnectionMessageEvent,
   makeConnectionStateEvent,
   makePublishEvent,
   removeConnection,
 } from '../../events'
+import { backendEvents } from '../../events/EventSystem/MainEventBus'
 
 export class ConnectionManager {
   private connections: { [s: string]: DataSource<any> } = {}

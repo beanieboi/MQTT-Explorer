@@ -7,7 +7,6 @@ import { AppState } from '../../reducers'
 import { bindActionCreators } from 'redux'
 import { connect } from 'react-redux'
 import { globalActions, settingsActions } from '../../actions'
-import { shell } from 'electron'
 import { Theme, withStyles } from '@material-ui/core/styles'
 import { TopicOrder } from '../../reducers/Settings'
 
@@ -97,7 +96,7 @@ class Settings extends React.PureComponent<Props, {}> {
   }
 
   private openGithubPage = () => {
-    shell.openExternal('https://github.com/thomasnordquist')
+    window.electronAPI.openExternal('https://github.com/thomasnordquist')
   }
 
   private renderHighlightTopicUpdates() {

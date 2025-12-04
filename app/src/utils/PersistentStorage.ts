@@ -1,5 +1,4 @@
-import { rendererRpc } from '../../../events'
-
+import { rendererRpc } from '../../../events/EventSystem/RendererEventBus'
 import { storageStoreEvent, storageLoadEvent, storageClearEvent } from '../../../events/StorageEvents'
 
 export interface StorageIdentifier<Model> {

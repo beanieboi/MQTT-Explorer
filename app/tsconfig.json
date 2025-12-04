@@ -20,7 +20,7 @@
     "esModuleInterop": true
   },
   "include": ["./src/**/*"],
-  "exclude": ["**/*.d.ts", ".src/**/*.png", "./node_modules"],
+  "exclude": [".src/**/*.png", "./node_modules"],
   "awesomeTypescriptLoaderOptions": {
     "useCache": true,
     "transpileModule": true,

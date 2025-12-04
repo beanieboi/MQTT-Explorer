@@ -43,12 +43,15 @@ module.exports = {
     hot: true,
     liveReload: true,
   },
-  target: 'electron-renderer',
+  target: 'web',
   mode: 'production',
   devtool: 'source-map',
   resolve: {
     // Add '.ts' and '.tsx' as resolvable extensions.
     extensions: ['.ts', '.mjs', '.m.js', '.tsx', '.js', '.json', '.node'],
+    fallback: {
+      events: require.resolve('events/'),
+    },
   },
   module: {
     rules: [
